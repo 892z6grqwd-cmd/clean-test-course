@@ -15,9 +15,9 @@ jobs:
 #      - run: npm install
 #      - name: Run functional tests
 #        run: npm test -- --coverage --watchAll=false
-security_test:
-  needs: [deploy]
-  runs-on: ubuntu-latest
+  security_test:
+    needs: [deploy]
+    runs-on: ubuntu-latest
   steps:
     - name: ZAP Baseline Scan
       uses: zaproxy/action-baseline@v0.15.0
