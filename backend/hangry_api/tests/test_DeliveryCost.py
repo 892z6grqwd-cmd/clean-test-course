@@ -38,16 +38,16 @@ def test_LittleItems():
   #Act
   cost = Delivery.calculate(order, del_dist)
   #Assert
-  assert cost == 2.50
+  assert cost == 3.50
 
 
 @pytest.mark.parametrize(
     ("quantities", "distance", "expected_cost"),
     [
-        pytest.param((), 6, 2.50, id="empty-order"),
+        pytest.param((), 6, 3.50, id="empty-order"),
         # Keep one input above the cutoff to isolate the other input's boundary.
-        pytest.param((2, 3), 3.1, 2.50, id="exactly-five-items"),
-        pytest.param((2, 4), 3, 2.50, id="exactly-three-distance"),
+        pytest.param((2, 3), 3.1, 3.50, id="exactly-five-items"),
+        pytest.param((2, 4), 3, 3.50, id="exactly-three-distance"),
         pytest.param((2, 4), 3.1, 5.00, id="just-above-middle-cutoffs"),
         pytest.param((4, 6), 5.1, 5.00, id="exactly-ten-items"),
         pytest.param((4, 7), 5, 5.00, id="exactly-five-distance"),
